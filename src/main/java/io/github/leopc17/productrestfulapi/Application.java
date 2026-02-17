@@ -1,7 +1,11 @@
 package io.github.leopc17.productrestfulapi;
 
+import jakarta.persistence.*;
+import lombok.Data;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+import java.math.BigDecimal;
 
 @SpringBootApplication
 public class Application {
@@ -10,4 +14,22 @@ public class Application {
         SpringApplication.run(Application.class, args);
     }
 
+}
+
+@Entity
+@Data
+@Table(name = Product.TABLE_NAME)
+class Product {
+
+    public static final String TABLE_NAME = "tb_products";
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column
+    private String name;
+
+    @Column
+    private BigDecimal price;
 }
