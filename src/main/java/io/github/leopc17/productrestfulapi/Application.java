@@ -5,6 +5,9 @@ import lombok.Data;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
@@ -12,6 +15,7 @@ import org.springframework.hateoas.Link;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.MapperFeature;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -110,5 +114,15 @@ class ProductController {
         Link products = linkTo(methodOn(ProductController.class).getAll()).withRel("products");
 
         return EntityModel.of(product, selfLink, products);
+    }
+}
+
+@Configuration
+class JacksonConfig {
+
+    @Bean
+    public JsonMapperBuilderCustomizer jacksonCustomizer() {
+        return jsonMapperBuilder -> jsonMapperBuilder
+                .disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY);
     }
 }
