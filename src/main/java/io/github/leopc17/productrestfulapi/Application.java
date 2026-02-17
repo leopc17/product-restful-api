@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.math.BigDecimal;
 
@@ -32,4 +33,8 @@ class Product {
 
     @Column
     private BigDecimal price;
+}
+
+interface ProductRepository extends JpaRepository<Product, Long> {
+
 }
