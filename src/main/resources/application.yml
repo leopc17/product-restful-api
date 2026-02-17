@@ -3,7 +3,7 @@ spring:
     name: Product RESTful API
     version: 1.0.0
   datasource:
-    url: jdbc:h2:mem:productApi
+    url: jdbc:h2:mem:products
     username: sa
     password:
   mvc:
